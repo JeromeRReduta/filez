@@ -5,7 +5,7 @@ export async function addFile({ db, fileData: { name, size, folderId } }) {
     rows: [file],
   } = await db.query({
     text: `
-            INSERT INTO files
+            INSERT INTO files (name, size, folder_id)
             VALUES ($1, $2, $3)
             RETURNING *
             `,

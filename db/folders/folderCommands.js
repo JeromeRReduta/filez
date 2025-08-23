@@ -4,7 +4,7 @@ export async function addFolder({ db, folderData: { name } }) {
     rows: [folder],
   } = await db.query({
     text: `
-            INSERT INTO folders
+            INSERT INTO folders (name)
             VALUES ($1)
             RETURNING *
             `,
