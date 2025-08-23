@@ -1,5 +1,5 @@
 // TODO: test
-export async function addFolder({ db, folderData }) {
+export async function addFolder({ db, folderData: { name } }) {
   const {
     rows: [folder],
   } = await db.query({
@@ -8,12 +8,12 @@ export async function addFolder({ db, folderData }) {
             VALUES ($1)
             RETURNING *
             `,
-    values: [folderData.name],
+    values: [name],
   });
   return folder;
 }
 
-export async function updateFolder({ db, id, folderData }) {
+export async function updateFolder({ db, id, folderData: { name } }) {
   const {
     rows: [folder],
   } = await db.query({
@@ -23,7 +23,7 @@ export async function updateFolder({ db, id, folderData }) {
             WHERE id = $2
             RETURNING *
         `,
-    values: [folderData.name, id],
+    values: [name, id],
   });
   return folder;
 }
