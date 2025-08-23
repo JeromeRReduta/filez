@@ -1,4 +1,3 @@
-// TODO: test
 export async function addFolder({ db, folderData: { name } }) {
   const {
     rows: [folder],
@@ -12,7 +11,7 @@ export async function addFolder({ db, folderData: { name } }) {
   });
   return folder;
 }
-
+// TODO: test
 export async function updateFolder({ db, id, folderData: { name } }) {
   const {
     rows: [folder],
@@ -27,7 +26,7 @@ export async function updateFolder({ db, id, folderData: { name } }) {
   });
   return folder;
 }
-
+// TODO: test
 export async function deleteFolder({ db, id }) {
   const {
     rows: [folder],

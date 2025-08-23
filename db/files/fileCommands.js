@@ -1,5 +1,3 @@
-// TODO: test
-
 export async function addFile({ db, fileData: { name, size, folderId } }) {
   const {
     rows: [file],
@@ -13,7 +11,7 @@ export async function addFile({ db, fileData: { name, size, folderId } }) {
   });
   return file;
 }
-
+// TODO: test
 export async function updateFile({
   db,
   id,
@@ -32,7 +30,7 @@ export async function updateFile({
   });
   return file;
 }
-
+// TODO: test
 export async function deleteFile({ db, id }) {
   const {
     rows: [file],
