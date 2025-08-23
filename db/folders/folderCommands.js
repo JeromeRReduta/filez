@@ -28,7 +28,7 @@ export async function updateFolder({ db, id, folderData: { name } }) {
   return folder;
 }
 
-export async function deleteFolderById({ db, id }) {
+export async function deleteFolder({ db, id }) {
   const {
     rows: [folder],
   } = await db.query({
