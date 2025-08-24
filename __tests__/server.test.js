@@ -1,5 +1,7 @@
 import app from "#app";
 import db from "#db/client";
+import { getFileById, getFiles } from "#db/files/fileQueries";
+import { getFolders } from "#db/folders/folderQueries";
 import request from "supertest";
 import {
   afterAll,
@@ -21,6 +23,11 @@ afterAll(async () => {
 
 let folder;
 
+test("custom", async () => {
+  const files = await getFileById({ db, id: 1, includingFolder: true });
+  console.log("FILE HERE IS", files);
+  expect(true).toBe(false);
+});
 test("GET /files sends array of files with folder_name", async () => {
   const sql = `
   SELECT
