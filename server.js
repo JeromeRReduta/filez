@@ -5,6 +5,7 @@ const PORT = process.env.PORT ?? 3000;
 
 await db.connect();
 
+console.log("app is", app);
 app.listen(PORT, () => {
   console.log(`Listening on port ${PORT}...`);
 });

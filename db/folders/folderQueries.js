@@ -9,7 +9,13 @@ export async function getFolderById({ db, id }) {
     rows: [folder],
   } = await db.query({
     text: `
-            SELECT * FROM folders
+            SELECT * FROM folders,
+                
+                (SELECT JSON_AGG(files)
+                AS files
+                FROM files
+                WHERE files.folder_id = $1)
+
             WHERE id=$1
             `,
     values: [id],
