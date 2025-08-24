@@ -10,6 +10,6 @@ CREATE TABLE files (
     id          SERIAL      PRIMARY KEY,
     name        TEXT        NOT NULL,
     size        INTEGER     NOT NULL,
-    folder_id   INTEGER     NOT NULL        REFERENCES folders,
+    folder_id   INTEGER     NOT NULL        REFERENCES folders ON DELETE CASCADE,
     UNIQUE      (name,      folder_id)
 );
